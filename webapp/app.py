@@ -25,10 +25,11 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-key-change-me")
 
 DB_CONFIG = {
-    "host": os.environ.get("MYSQL_HOST", "localhost"),
-    "user": os.environ.get("DB_USER", "u23"),
+    "host": os.environ.get("MYSQL_HOST", "127.0.0.1"),
+    "port": int(os.environ.get("MYSQL_PORT", "3307")),
+    "user": os.environ.get("DB_USER", "u06"),
     "password": os.environ.get("MYSQL_PASSWORD", ""),
-    "database": os.environ.get("MYSQL_DATABASE", "u23"),
+    "database": os.environ.get("MYSQL_DATABASE", "u06"),
 }
 
 # Allowlist for the "show table" page — table names can't be passed as
